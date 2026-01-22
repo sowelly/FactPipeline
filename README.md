@@ -55,6 +55,7 @@ root/
 │        ├─ index.html                 # 页面模板
 │        ├─ index.css
 │        ├─ logo.svg
+│        ├─ vite.config.ts   
 │        └─ react.svg
 │
 ├─ src/
@@ -75,7 +76,6 @@ root/
 │  └─ globals.css
 ├─ apps/desktop/dist/                  # 前端构建产物（Vite）
 ├─ build.ts                            # Bun 打包脚本（可选）
-├─ vite.config.ts
 ├─ bunfig.toml
 ├─ bun.lock
 └─ package.json

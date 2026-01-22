@@ -1,51 +1,67 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { APITester } from "./APITester";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import "./index.css";
 
 import logo from "./logo.svg";
-import reactLogo from "./react.svg";
-import { useGlobalStore } from "./store/globalStore";
+import { HomePage, CollectPage, HistoryPage, SettingsPage } from "./pages";
+
+type RouteKey = "home" | "collect" | "history" | "settings";
+
+type MenuItem = { key: RouteKey; label: string; path: string };
+
+const menuItems: MenuItem[] = [
+  { key: "home", label: "首页", path: "/" },
+  { key: "collect", label: "采集", path: "/collect" },
+  { key: "history", label: "历史数据汇总", path: "/history" },
+  { key: "settings", label: "设置", path: "/settings" },
+];
 
 export function App() {
-  const theme = useGlobalStore(state => state.theme);
-  const toggleTheme = useGlobalStore(state => state.toggleTheme);
+  const location = useLocation();
+  const activePath = location.pathname || "/";
 
   return (
-    <div className="container mx-auto p-8 text-center relative z-10">
-      <div className="flex justify-center items-center gap-8 mb-8">
-        <img
-          src={logo}
-          alt="Bun Logo"
-          className="h-36 p-6 transition-all duration-300 hover:drop-shadow-[0_0_2em_#646cffaa] scale-120"
-        />
-        <img
-          src={reactLogo}
-          alt="React Logo"
-          className="h-36 p-6 transition-all duration-300 hover:drop-shadow-[0_0_2em_#61dafbaa] [animation:spin_20s_linear_infinite]"
-        />
+    <div className="w-full h-full p-4 text-center relative z-10">
+      <div className="mx-auto my-auto h-[90vh] w-[90vw] max-w-8xl">
+        <Card className="h-full flex flex-col text-left">
+          <CardHeader className="flex flex-row items-center justify-between border-b pb-3">
+            <div className="flex items-center gap-3">
+              <img src={logo} alt="FactPipeline Logo" className="h-8 w-8" />
+              <CardTitle className="text-xl font-semibold">FactPipeline</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="flex flex-1 overflow-hidden px-0 pb-0 pt-0">
+            <aside className="w-44 border-r px-4 py-4 flex flex-col gap-2">
+              {menuItems.map(item => (
+                <Button
+                  key={item.key}
+                  size="sm"
+                  variant={activePath === item.path ? "default" : "ghost"}
+                  className="justify-start"
+                  asChild
+                >
+                  <Link to={item.path}>{item.label}</Link>
+                </Button>
+              ))}
+            </aside>
+            <main className="flex-1 overflow-auto px-6 py-4">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/collect" element={<CollectPage />} />
+                <Route path="/history" element={<HistoryPage />} />
+                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </main>
+          </CardContent>
+          <CardFooter className="border-t px-6 py-2 text-xs text-muted-foreground">
+            提示信息 / 历史数据 / 采集状态
+          </CardFooter>
+        </Card>
       </div>
-      <Card>
-        <CardHeader className="gap-4">
-          <CardTitle className="text-3xl font-bold">Bun + React</CardTitle>
-          <CardDescription>
-            Edit <code className="rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono">src/App.tsx</code> and save to test
-            HMR
-          </CardDescription>
-          <div className="flex items-center justify-center gap-4">
-            <span className="text-sm text-muted-foreground">当前主题：{theme}</span>
-            <Button size="sm" variant="outline" onClick={toggleTheme}>
-              切换主题
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <APITester />
-        </CardContent>
-      </Card>
     </div>
   );
 }
 
 export default App;
-
